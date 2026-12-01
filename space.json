@@ -1,0 +1,13 @@
+{
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "Leads HUD",
+  "platformVersion": 31,
+  "runtime": "typescript",
+  "slug": "leads-hud",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}

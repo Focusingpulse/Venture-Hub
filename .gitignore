@@ -1,0 +1,14 @@
+node_modules/
+app.db
+app.db-*
+.env
+.env.*
+*.muse-github-snapshot-sync.json
+audits/
+.harness/
+.space-build/
+.space-build-cvm/
+client/dist/
+client/dist-cvm/
+server/dist/
+*.tsbuildinfo*

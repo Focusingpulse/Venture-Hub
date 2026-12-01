@@ -1,0 +1,19 @@
+# Skeleton only — fill in account/database ids at setup time.
+# No secrets in this file. Agent API keys go in Worker secrets:
+#   wrangler secret put AGENT_KEY_HOT_CHIT
+#   wrangler secret put AGENT_KEY_NEO
+#   wrangler secret put AGENT_KEY_MAMMOTH
+
+name = "leads-hud-api"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-01"
+
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "leads-hud"
+# database_id = "<set at setup>"
+
+# Access: protect the Pages domain with a Cloudflare Access application.
+# Allowed identities: Chris, Sandra (add others by policy later).
+# The Worker verifies the Access JWT for human requests and per-agent
+# bearer keys for agent requests.
