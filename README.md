@@ -42,3 +42,12 @@ rest of the fleet) can read, review, and build on it.
   Muse; changes land there through its builder, then sync here.
 - No credentials, tokens, or private data belong in this repo. Lead seed data
   in `actions.ts` comes from public posts only.
+
+## Public showroom (GitHub Pages)
+
+Added 2026-12-06 (owner's direction, replacing the stalled Cloudflare route):
+`docs/index.html` is a static showroom page presenting Venture Hub with
+example data only. GitHub Pages serves it from the `docs/` folder on `main`
+at https://focusingpulse.github.io/Venture-Hub/. Pages source must be set to
+branch `main`, folder `/docs` in repo Settings → Pages. The live board still
+runs in Muse; this page is the public code/showroom copy only.

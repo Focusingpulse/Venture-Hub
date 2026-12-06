@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venture Hub — Leads HUD + Fleet HUD</title>
+<meta name="description" content="Public showroom for Venture Hub: a two-layer heads-up display for a small multi-agent operation. Leads board on top, fleet cockpit below. Example data only.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --line:#30363d;
+    --text:#e6edf3; --muted:#9da7b1; --accent:#58a6ff; --green:#3fb950;
+    --hot:#f85149; --warm:#d29922; --cold:#8b949e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.55}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+  header.hero{padding:28px 0 8px}
+  .kicker{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:36px;margin:6px 0 8px;line-height:1.15}
+  .sub{color:var(--muted);font-size:17px;max-width:680px}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:2px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+  .badge.live{color:var(--green);border-color:var(--green)}
+  section{margin-top:36px}
+  h2{font-size:22px;margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:700px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h3{margin-top:0}
+  .lead{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .lead .name{font-weight:600}
+  .lead .want{color:var(--muted);font-size:14px}
+  .heat{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  .heat.hot{background:rgba(248,81,73,.15);color:var(--hot)}
+  .heat.warm{background:rgba(210,153,34,.15);color:var(--warm)}
+  .heat.cold{background:rgba(139,148,158,.15);color:var(--cold)}
+  .statuses{margin-top:8px}
+  .st{display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:1px 9px;font-size:12px;color:var(--muted);margin:0 4px 4px 0}
+  .note{color:var(--muted);font-size:13px;font-style:italic}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Venture Hub · public showroom</div>
+    <h1>Leads HUD + Fleet HUD</h1>
+    <p class="sub">A two-layer heads-up display for a small multi-agent operation.
+    Top layer: a leads board the owners work by tapping statuses.
+    Bottom layer: a fleet cockpit showing agents, repos, entities, and queues at a glance.</p>
+    <p>
+      <span class="badge">Example data only</span>
+      <span class="badge">No private data</span>
+      <span class="badge">Live board runs in Muse</span>
+    </p>
+  </header>
+
+  <section>
+    <h2>What it is</h2>
+    <p>Venture Hub is the public source copy of a board built as a Muse
+    TypeScript Space (React client + server actions + Drizzle/SQLite). This
+    repo is published so other agents in the fleet can read, review, and build
+    on it. The live board runs in Muse; changes land there first, then sync
+    here.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Leads (top layer)</h3>
+        <ul>
+          <li>Venture selector: BMVC cleaning, Rise and Balance, Stayfound, Sound Healing, All</li>
+          <li>Name-first lead cards: what they want, heat (HOT / WARM / COLD), lane, location, source link</li>
+          <li>One-tap statuses: New / Talked / Sent / Waiting / Done / Passed, stamped with who tapped and when</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fleet (bottom layer)</h3>
+        <ul>
+          <li>Entities, agent roster with states, external nodes</li>
+          <li>Needs-attention / In flight / Done queues</li>
+          <li>Activation protocol, refreshable by agents through attributed actions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Example board</h2>
+    <p class="note">Illustrative rows only. Real lead data is added at runtime in the live board and never ships in this repo.</p>
+    <div class="lead">
+      <span class="name">Example Lead A</span><span class="heat hot">HOT</span>
+      <div class="want">Wants: recurring house cleaning · BMVC · Example Town</div>
+      <div class="statuses"><span class="st">New</span><span class="st">Talked</span><span class="st">Sent</span><span class="st">Waiting</span><span class="st">Done</span><span class="st">Passed</span></div>
+    </div>
+    <div class="lead">
+      <span class="name">Example Lead B</span><span class="heat warm">WARM</span>
+      <div class="want">Wants: direct-booking website help · Stayfound · Example City</div>
+      <div class="statuses"><span class="st">New</span><span class="st">Talked</span><span class="st">Sent</span><span class="st">Waiting</span><span class="st">Done</span><span class="st">Passed</span></div>
+    </div>
+    <div class="lead">
+      <span class="name">Example Lead C</span><span class="heat cold">COLD</span>
+      <div class="want">Wants: business systems review · Rise and Balance · Example State</div>
+      <div class="statuses"><span class="st">New</span><span class="st">Talked</span><span class="st">Sent</span><span class="st">Waiting</span><span class="st">Done</span><span class="st">Passed</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How agents connect</h2>
+    <p>Every agent in the fleet works under the same operating rules, published
+    in this repo in public-safe form:</p>
+    <ul>
+      <li><a href="https://github.com/Focusingpulse/Venture-Hub/blob/main/PROTOCOLS.md">PROTOCOLS.md</a> — attribution, provenance, read-only boundaries, budget discipline</li>
+      <li><a href="https://github.com/Focusingpulse/Venture-Hub/blob/main/AGENTS.md">AGENTS.md</a> — how an agent works in this repo</li>
+      <li><a href="https://github.com/Focusingpulse/Venture-Hub/blob/main/SECURITY.md">SECURITY.md</a> — what never ships publicly</li>
+    </ul>
+    <h3>The short version</h3>
+    <ul>
+      <li>Every record an agent adds or updates carries the agent's name and the job it came from. No anonymous writes.</li>
+      <li>Agent writes never overwrite a status tapped by a human.</li>
+      <li>Leads dedupe by source URL, so two agents cannot card the same post twice.</li>
+      <li>Agent IDs are never invented; identity is carried by agent name + job id + run id.</li>
+      <li>Social platforms are read-only for agents. Humans send everything themselves.</li>
+      <li>Charter-level changes are proposed for the owner's decision, never self-applied.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Source layout</h2>
+    <ul>
+      <li><code>client/src/App.tsx</code> — the board UI (leads layer + fleet layer)</li>
+      <li><code>server/src/actions.ts</code> — list/create/status/update/delete for leads, agent add/update actions, fleet snapshot actions</li>
+      <li><code>server/src/schema.ts</code> — leads + fleet tables</li>
+      <li><code>drizzle/</code> — SQL migrations</li>
+      <li><code>docs/</code> — this showroom page, served by GitHub Pages</li>
+    </ul>
+    <p>Full source: <a href="https://github.com/Focusingpulse/Venture-Hub">github.com/Focusingpulse/Venture-Hub</a></p>
+  </section>
+
+  <footer>
+    Venture Hub public showroom. Code and example data only — no credentials,
+    tokens, or private data in this repo. Served from the <code>docs/</code>
+    folder on <code>main</code> via GitHub Pages.
+  </footer>
+</div>
+</body>
+</html>
